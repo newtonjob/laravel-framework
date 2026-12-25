@@ -4,6 +4,9 @@ namespace Illuminate\Foundation\Bus;
 
 use Closure;
 
+/**
+ * @extends \Illuminate\Foundation\Bus\PendingDispatch<\Illuminate\Queue\CallQueuedClosure>
+ */
 class PendingClosureDispatch extends PendingDispatch
 {
     /**

@@ -17,6 +17,11 @@ use Illuminate\Support\Traits\Conditionable;
 use LogicException;
 use Throwable;
 
+/**
+ * @template TJob of object
+ *
+ * @mixin TJob
+ */
 class PendingDispatch
 {
     use Conditionable, InteractsWithUniqueJobs, ReadsQueueAttributes;
@@ -31,7 +36,7 @@ class PendingDispatch
     /**
      * Create a new pending job dispatch.
      *
-     * @param  mixed  $job  The job.
+     * @param  TJob  $job  The job.
      */
     public function __construct(protected $job)
     {

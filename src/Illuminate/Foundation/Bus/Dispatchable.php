@@ -12,7 +12,7 @@ trait Dispatchable
      * Dispatch the job with the given arguments.
      *
      * @param  mixed  ...$arguments
-     * @return \Illuminate\Foundation\Bus\PendingDispatch
+     * @return \Illuminate\Foundation\Bus\PendingDispatch<static>
      */
     public static function dispatch(...$arguments)
     {
@@ -24,7 +24,7 @@ trait Dispatchable
      *
      * @param  bool|\Closure  $boolean
      * @param  mixed  ...$arguments
-     * @return \Illuminate\Foundation\Bus\PendingDispatch|\Illuminate\Support\Fluent
+     * @return \Illuminate\Foundation\Bus\PendingDispatch<static>|\Illuminate\Support\Fluent
      */
     public static function dispatchIf($boolean, ...$arguments)
     {
@@ -46,7 +46,7 @@ trait Dispatchable
      *
      * @param  bool|\Closure  $boolean
      * @param  mixed  ...$arguments
-     * @return \Illuminate\Foundation\Bus\PendingDispatch|\Illuminate\Support\Fluent
+     * @return \Illuminate\Foundation\Bus\PendingDispatch<static>|\Illuminate\Support\Fluent
      */
     public static function dispatchUnless($boolean, ...$arguments)
     {
@@ -101,8 +101,10 @@ trait Dispatchable
     /**
      * Create a new pending job dispatch instance.
      *
-     * @param  mixed  $job
-     * @return \Illuminate\Foundation\Bus\PendingDispatch
+     * @template TJob of object
+     *
+     * @param  TJob  $job
+     * @return \Illuminate\Foundation\Bus\PendingDispatch<TJob>
      */
     protected static function newPendingDispatch($job)
     {
